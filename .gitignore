@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.env
+touch_the_earth.db

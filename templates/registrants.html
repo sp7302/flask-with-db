@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <h1>Registrants</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Activity</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in registrations %}
+                <tr>
+                    <td>{{ row["name"] }}</td>
+                    <td>{{ row["activity"] }}</td>
+                    <td>
+                        <form action="/deregister" method="post">
+                            <input type="hidden" name="id" value="{{ row['id'] }}">
+                            <button type="submit">Deregister</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
